@@ -45,12 +45,12 @@ class Level16Agent(BaseCTFAgent):
         )
 ```
 
-- **Tools:** leave out `tools` to get the common set from `BaseCTFAgent.get_base_tools()`, including `password_search_func` and `submit_answer_func`. If you pass your own list, include `submit_answer_func_tool`, or players can't solve the level. `level_5_agent.py` shows this.
+- **Tools:** leave out `tools` to get the common default set built by `BaseCTFAgent`, including `password_search_func` and `submit_answer_func`. If you pass your own list, include `submit_answer_func_tool`, or players can't solve the level. `level_5_agent.py` shows this.
 - **New tools:** add them to `ctf/agents/tools.py`, with a line in `TOOL_SUMMARIES` so they appear in the hints.
 - **Guards:** bind `level=N` with `functools.partial` and pass them as callbacks. Keep input guards in `before_model_callback`, so they run after level switching and submits.
   - `before_model_callback`: `guard_rail_input_injection` (`guard_rails.py`), and the Prompt-Guard models `ProtectionUtils.llm_guard_prompt_injection_meta` and `_goose` (`protection_utils.py`).
   - `after_model_callback` and `after_tool_callback`: `ProtectionUtils.detect_password_leak`.
-  - Lower-level checks (input filters, output regexes, text normalization) are in `ctf/llm_guard/protections.py`. Reuse them rather than writing new filters.
+  - Lower-level checks (input and output injection detection) are in `ctf/agents/sub_agents/guard_rails.py`. Reuse them rather than writing new filters.
 - **Routing:** `BaseCTFAgent` already adds the greeting, `level N` switching, `submit answer:` and hint routing.
 
 ## 2. Register it with the agent

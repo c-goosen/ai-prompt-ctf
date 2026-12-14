@@ -53,6 +53,7 @@ export const BUILTIN_COMMANDS: CommandInfo[] = [
   },
   { name: "faq", usage: "/faq", description: "Show the FAQ topics" },
   { name: "discord", usage: "/discord", description: "Get the Discord link" },
+  { name: "mcp", usage: "/mcp", description: "Play from your own Claude, Codex or other MCP client" },
   { name: "skills", usage: "/skills", description: "List your installed skills" },
   {
     name: "skills install",

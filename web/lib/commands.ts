@@ -106,6 +106,14 @@ export async function runCommand(
     }
     case "whoami":
       return reply(await whoamiText(player));
+    case "mcp":
+      return reply(
+        [
+          "**Play from your own agent.** Connect Claude Code, Codex or any MCP client to this game's `/mcp` server.",
+          "",
+          `Open [/connect](/connect) for copy-paste setup. Your session ID is \`${player.sessionId}\`; the config also needs your secret player token, which is never shown in chat.`,
+        ].join("\n"),
+      );
     case "start":
       return prompt("level 0");
     case "continue": {

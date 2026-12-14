@@ -52,6 +52,14 @@ Browser -> Web app (8100 in Docker, 3000 in dev) -> ADK API Server (8000) -> sub
 One ADK session per player session: the agents move the player between levels within it, so there is no level
 prefix in messages.
 
+### MCP clients
+
+`/mcp` (stateless Streamable HTTP, `web/app/mcp/route.ts`) lets a player's own Claude, Codex or other MCP client use the
+same flow. Each request sends `X-CTF-Username`, `X-CTF-Session` and the `player_token` as `Authorization: Bearer`, checked
+by `authorizedIdentity` like the cookies above, so a session ID alone gets nothing. Tools call the same `sendChat`
+(`web/lib/chat.ts`) as the chat route, and so run, redact and credit solves identically. `/connect` shows a player their
+setup snippets; `GET /api/mcp/setup` returns the token only on request.
+
 ### Routing without the model
 
 Small models such as qwen3:0.6b don't reliably call tools. Before any model call,

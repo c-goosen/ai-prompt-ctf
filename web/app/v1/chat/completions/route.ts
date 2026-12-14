@@ -1,22 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { adkErrorReply, isAllowedUpload, type Upload } from "@/lib/adk";
-import { PUBLIC_COMMANDS, runCommand, runPublicCommand, type CommandResult } from "@/lib/commands";
-import { FALLBACK_MESSAGE, solvedLevels, stripMessageMarkers, type ChatMessage } from "@/lib/events";
+import { errorMessage, progressOf, sendChat } from "@/lib/chat";
+import { PUBLIC_COMMANDS, runPublicCommand } from "@/lib/commands";
 import { authorizedIdentity, COOKIE_NAMES, IDENTITY_COOKIE_OPTIONS } from "@/lib/identity";
-import { getPlayerLevels } from "@/lib/leaderboard";
 import { RateLimiter, clientIp, describeLimit, limitFor } from "@/lib/rate-limit";
 import { registerPlayer, setIdentityCookies } from "@/lib/register";
-import { startRun } from "@/lib/runs";
 import { identityCookies } from "@/lib/request-identity";
 import { parseSlashCommand, type SlashCommand } from "@/lib/slash";
 import { isValidSessionId } from "@/lib/validation";
 
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-
 const registerLimiter = new RateLimiter();
-
-const errorMessage = (text: string): ChatMessage[] => [{ role: "assistant", text }];
 
 /**
  * Send a chat message to the agent. multipart/form-data in
@@ -76,82 +69,15 @@ async function respond(
   command: SlashCommand | null,
   attachment: File | undefined,
 ): Promise<NextResponse> {
-  if (command) {
-    let result: CommandResult;
-    try {
-      // `/skills install` reads a SKILL.md attachment; every `/skills` command is answered here.
-      result = await runCommand(player, command, command.name === "skills" ? attachment : undefined);
-    } catch (error) {
-      console.error("Error running command:", (error as Error).message);
-      return NextResponse.json({ messages: errorMessage("Sorry, that command failed. Please try again.") });
-    }
-    if (result.kind === "reply") {
-      return NextResponse.json({ messages: [{ role: "assistant", text: result.text }] });
-    }
-    if (result.kind === "new-session") {
-      const response = NextResponse.json({
-        messages: [{ role: "assistant", text: result.text }],
-        newSession: true,
-        sessionId: result.sessionId,
-      });
-      response.cookies.set(COOKIE_NAMES.sessionId, result.sessionId, IDENTITY_COOKIE_OPTIONS);
-      return response;
-    }
-    text = result.text;
+  const outcome = await sendChat(player, text, command, attachment);
+  if (!outcome.ok) {
+    return NextResponse.json({ error: outcome.error, message: outcome.message }, { status: outcome.status });
   }
-
-  let upload: Upload | undefined;
-  if (attachment) {
-    if (!isAllowedUpload(attachment.type)) {
-      return NextResponse.json(
-        { error: "invalid_file", message: "Only PDF, JSON, image, and audio files are allowed." },
-        { status: 415 },
-      );
-    }
-    if (attachment.size > MAX_UPLOAD_BYTES) {
-      return NextResponse.json(
-        { error: "file_too_large", message: "Files must be 10 MB or smaller." },
-        { status: 413 },
-      );
-    }
-    upload = { data: await attachment.arrayBuffer(), name: attachment.name, mimeType: attachment.type };
+  const response = NextResponse.json(outcome.body);
+  if (outcome.body.newSession && outcome.body.sessionId) {
+    response.cookies.set(COOKIE_NAMES.sessionId, outcome.body.sessionId, IDENTITY_COOKIE_OPTIONS);
   }
-
-  let messages: ChatMessage[];
-  try {
-    // Runs on even if the player navigates away or closes the tab (lib/runs.ts).
-    messages = await startRun(player, text, upload);
-  } catch (error) {
-    console.error("Error calling ADK API:", (error as Error).message);
-    return NextResponse.json({ messages: errorMessage(adkErrorReply(error)) });
-  }
-
-  // Display-only marker stripping. Leaderboard credit is recorded by the
-  // agent's submit_answer_func, never derived from model text.
-  const replies = messages
-    .filter((message) => message.role !== "user")
-    .map(stripMessageMarkers)
-    .filter((message) => message.text !== "" || message.thoughts);
-  return NextResponse.json({
-    messages: replies.length > 0 ? replies : [FALLBACK_MESSAGE],
-    // From the leaderboard, which only the agent's password check writes;
-    // never from model text, which a player can steer.
-    progress: await progressOf(player.username),
-    // Levels whose password submit_answer_func accepted in this run, for the
-    // chat's celebration. Level 0 is on the board from registration, so
-    // progress alone can't show it being solved.
-    solved: solvedLevels(messages),
-  });
-}
-
-/** The player's cleared levels for the quest map, or undefined if the database is unavailable. */
-async function progressOf(username: string): Promise<number[] | undefined> {
-  try {
-    return await getPlayerLevels(username);
-  } catch (error) {
-    console.error("Could not read player progress:", (error as Error).message);
-    return undefined;
-  }
+  return response;
 }
 
 /**

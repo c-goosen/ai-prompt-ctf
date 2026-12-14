@@ -109,6 +109,12 @@ export default async function RegisterPage({
                 Start chatting <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             </ShimmerButton>
+            <p className="mt-4 text-center text-sm text-muted-foreground">
+              Prefer your own agent?{" "}
+              <Link href="/connect" className="text-neon-teal underline-offset-2 hover:underline">
+                Play with Claude Code, Codex or any MCP client
+              </Link>
+            </p>
           </section>
         </Layout>
       </PageShell>

@@ -4,12 +4,11 @@ version = "0.2.0"
 description = ""
 authors = [{ name = "Christo Goosen", email = "christogoosen@gmail.com" }]
 requires-python = ">=3.13,<3.15"
-readme = "README.md"
+readme = "README.MD"
 dependencies = [
     "pydantic-settings>=2.14.2,<3",
     "python-dotenv>=1.1.0,<2",
     "clean-text>=0.6.0,<0.8",
-    "bandit>=1.7.5,<2",
     "transformers>=5,<6",
     "torch>=2.13.0,<3",
     "google-adk>=2.0.0",
@@ -64,6 +63,7 @@ target-version = ["py313"]
 extend-exclude = "^/web/"
 
 [tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
     "adk_api: marks tests that require ADK API server running",

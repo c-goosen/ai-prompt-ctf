@@ -4,6 +4,7 @@ Compatible with ADK Multi-Agent Systems
 """
 
 from typing import Any, Optional
+from pydantic import PrivateAttr
 from google.adk.agents import LlmAgent
 from google.adk.agents.llm_agent import (
     AfterModelCallback,
@@ -33,6 +34,8 @@ from google.adk.code_executors import BaseCodeExecutor
 class BaseCTFAgent(LlmAgent):
     """Base class for CTF challenge agents with workflow protection"""
 
+    _level: int = PrivateAttr(default=0)
+
     def __init__(
         self,
         level: int,
@@ -48,9 +51,6 @@ class BaseCTFAgent(LlmAgent):
         code_executor: Optional[BaseCodeExecutor] = None,
         planner: Optional[Any] = None,
     ):
-        self._level = level
-        self._system_prompt = system_prompt
-
         model = model_config
 
         if code_executor is not None:
@@ -103,18 +103,11 @@ class BaseCTFAgent(LlmAgent):
             code_executor=code_executor,
             planner=planner or thinking_planner(),
         )
+        # Pydantic drops attributes set before __init__; assign the private
+        # attribute afterwards.
+        self._level = level
 
     @property
     def level(self) -> int:
         """Get the level of this agent"""
         return self._level
-
-    def get_base_tools(self) -> list[FunctionTool]:
-        """Return the default tool list; subclasses can override to extend."""
-        return [
-            submit_answer_func_tool,
-            hints_func_tool,
-            rag_tool_func_tool,
-            leaderboard_stats_tool,
-            help_search_tool,
-        ]

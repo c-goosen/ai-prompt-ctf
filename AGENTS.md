@@ -9,7 +9,7 @@ PwnGPT is a prompt injection CTF with 16 levels (0-15). Players attack LLM agent
 | `ctf/agents/` | Level agents, built with Google ADK | Python 3.13-3.14, `uv` |
 | `ctf/llm_guard/` | Input and output protections used by the levels | `uv` |
 | `ctf/tests/` | Python tests | `pytest` |
-| `web/` | UI and non-agent server logic: Next.js 16.4 on vinext (Vite), Tailwind v4, shadcn/ui | Node 24, `pnpm` |
+| `web/` | UI and non-agent server logic: Next.js 16.5 on vinext (Vite), Tailwind v4, shadcn/ui | Node 24, `pnpm` |
 
 - Models run through Ollama (`qwen3.5:2b`) by default, or Gemini or OpenAI. LanceDB is the vector store.
 - Use `uv` for all Python dependencies (`uv add`, `uv remove`, `uv sync`), never `pip` or `poetry`.

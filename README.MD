@@ -44,7 +44,9 @@ Then open http://localhost:8100. The first start downloads the models, which can
   | `/newsession` | Start a fresh conversation (your progress is kept) |
   | `/faq`, `/discord`, `/help` | Show the FAQ topics, the Discord link and the command list |
   | `/skills …` | Save your own reusable prompts and run them as `/<name>` |
+  | `/mcp` | Play from your own Claude, Codex or other MCP client |
 
+- **Play from your own agent (MCP).** Register, open `/connect`, and copy the setup for Claude Code, Codex or any MCP client. Your agent then drives your session through the `/mcp` endpoint (`send_message`, `submit_answer`, `hint`, `set_level`, `history`, `status` and more), authenticated by your username, session ID and secret player token.
 - **Live leaderboard** with stat cards and a recent-completions feed. It refreshes every 30 seconds. Only the agent's `submit_answer_func` can record a solve.
 
   ![Live leaderboard with stat cards, player rankings and recent completions](docs/screenshots/leaderboard.png)
@@ -66,12 +68,12 @@ Then open http://localhost:8100. The first start downloads the models, which can
 ## Architecture
 
 ```
-Browser <-> Web app (Next.js 16.4 on vinext, web/) <-> Google ADK API (Python, ctf/agents) <-> LLM
+Browser <-> Web app (Next.js 16.5 on vinext, web/) <-> Google ADK API (Python, ctf/agents) <-> LLM
                        \                                  /
                         +------ Postgres (leaderboard) ---+
 ```
 
-- **Web app** (`web/`): Next.js 16.4 App Router, built and served with [vinext](https://github.com/cloudflare/vinext) (Vite), styled with Tailwind CSS v4, shadcn/ui and [Watermelon UI](https://ui.watermelon.sh) animations. It renders the UI and owns everything except the agent: registration and username ownership, the chat proxy to ADK, chat history, the leaderboard, FAQ and challenges, rate limiting and the health check. It runs as a standalone Node server (Docker) or on [Cloudflare Workers](web/README.md#cloudflare-workers).
+- **Web app** (`web/`): Next.js 16.5 App Router, built and served with [vinext](https://github.com/cloudflare/vinext) (Vite), styled with Tailwind CSS v4, shadcn/ui and [Watermelon UI](https://ui.watermelon.sh) animations. It renders the UI and owns everything except the agent: registration and username ownership, the chat proxy to ADK, chat history, the leaderboard, FAQ and challenges, rate limiting and the health check. It runs as a standalone Node server (Docker) or on [Cloudflare Workers](web/README.md#cloudflare-workers).
 - **Google ADK API** (`ctf/agents`): the multi-agent CTF (coordinator + one agent per level), guardrails and tools. It records level completions when `submit_answer_func` accepts a password.
 - **Postgres**: the shared leaderboard and player-ownership tables. Without `POSTGRES_DB_URI`, both sides fall back to the SQLite file `ctf/leaderboard.db`.
 - **LanceDB**: the vector store for the RAG levels.

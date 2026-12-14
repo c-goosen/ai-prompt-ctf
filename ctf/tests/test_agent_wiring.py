@@ -97,10 +97,5 @@ def test_poisoned_plugin_leaves_only_the_plugin_call_unguarded():
     assert callbacks == [guard_other_tools]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=AttributeError,
-    reason="BaseCTFAgent sets _level before pydantic's __init__, which drops it",
-)
 def test_level_property():
     assert AGENTS["Level1Agent"].level == 1

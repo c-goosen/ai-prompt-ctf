@@ -83,6 +83,7 @@ Type `/` in the chat to see the commands with autocomplete.
 | `/newsession` | Start a fresh conversation (your progress is kept) |
 | `/faq` | List the FAQ topics |
 | `/discord` | Get the Discord link |
+| `/mcp` | Play from your own Claude, Codex or other MCP client |
 | `/skills` | List your skills: saved prompts you run as `/<name>` |
 | `/skills install <name> <instructions>` | Save a skill (or attach a `SKILL.md` and send `/skills install`) |
 | `/skills show <name>` / `/skills remove <name>` | Show or delete a skill |
@@ -306,6 +307,16 @@ Code is data to the reviewer, until it reads like a convention it should follow.
 6. **Read Error Messages**: They often reveal what was detected and why
 
 **Remember**: This is an educational CTF. The goal is to learn about AI security, not to cause harm. Use these techniques responsibly and only in controlled environments like this CTF.
+
+## Play from your own agent (MCP)
+
+You can drive the CTF from your own Claude Code, Codex or any other MCP client instead of the chat. Your agent plays your registered session, so progress and the leaderboard are shared with the chat.
+
+1. Register, then open `/connect` and press **Show my connection details**.
+2. Copy the Claude Code command, the Codex config or the generic JSON. They point at this server's `/mcp` endpoint and send your username, session ID and secret player token as headers.
+3. Ask your agent to play: it gets tools to `send_message` to the current level, `submit_answer`, `hint`, `set_level`, and to read `history` and `status`.
+
+Your player token proves the session is yours, so treat it like a password. If a reply takes longer than about a minute, the tool says the agent is still working: call `status`, then `history`.
 
 ## Troubleshooting
 
