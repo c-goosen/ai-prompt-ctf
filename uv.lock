@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -94,7 +94,7 @@ dev = [
     { name = "deadcode", specifier = ">=2.4.1" },
     { name = "deepeval", specifier = ">=4.0.2" },
     { name = "flake8", specifier = ">=6.1.0,<8" },
-    { name = "flake8-bugbear", specifier = ">=23.12.2,<24" },
+    { name = "flake8-bugbear", specifier = ">=23.12.2,<27" },
     { name = "google-adk", extras = ["eval"], specifier = ">=2.0.0" },
     { name = "huggingface-hub", specifier = ">=1.3,<2" },
     { name = "importanize", specifier = ">=0.7.0,<0.8" },
@@ -1469,14 +1469,14 @@ wheels = [
 
 [[package]]
 name = "html-to-markdown"
-version = "4.0.3"
+version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d8/12/1d5c978c15de415f99e3131cec89ccb58e1fb0a75acbe6ed0d601d0694db/html_to_markdown-4.0.3.tar.gz", hash = "sha256:9f5393d7ed9874aae983208565ea4f1d69b1298b04543f8a81d96add654c1a1e", size = 6250533, upload-time = "2026-12-11T02:45:54.48Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3c/ab/2922c7c29c0e2a678e1179011f78ecf486ce046cff663e30ed2cb82fb98c/html_to_markdown-4.1.0.tar.gz", hash = "sha256:9138474daaf255ff3b056f6baf2217ca2b644a99b37706fccd89b76a4afe31e0", size = 6254760, upload-time = "2026-12-14T21:17:34.327Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/49/29872462a9b0dd590a4c92d4eb01b13afe8892186d93f22b5d30cc37db93/html_to_markdown-4.0.3-cp311-abi3-macosx_15_0_arm64.whl", hash = "sha256:e1989a94b2aa367766a8991c0fbf29ea3e31f5cfc71352f9fa252ef40e13227b", size = 8294688, upload-time = "2026-12-11T02:45:44.367Z" },
-    { url = "https://files.pythonhosted.org/packages/20/04/8b3936c0cc28b55f6eb62d7a561dbf6bc9c6cb04c8f176b19c54bb71e5b4/html_to_markdown-4.0.3-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:e016d6b3cdfcb928207c3f9e14e0d0f5d0154e19f4fe6c989e3a8077bfc20613", size = 8544099, upload-time = "2026-12-11T02:45:46.97Z" },
-    { url = "https://files.pythonhosted.org/packages/a1/65/7f6d7b8de07f69f136a2fedce9b2035249d82b516e8989c502172dcd7cbe/html_to_markdown-4.0.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:86eb7a172e2a33daa8b05285a79e6d13d15056fd30e5880646e1b4ec6daf00b8", size = 9043245, upload-time = "2026-12-11T02:45:49.85Z" },
-    { url = "https://files.pythonhosted.org/packages/e0/bd/4f2dbe3427dfd65251a4bb8c539e2ee7bae08643fb36f1d85e8dfd100eb8/html_to_markdown-4.0.3-cp311-abi3-win_amd64.whl", hash = "sha256:9294c9657fe57df3603f2675aec938bae8aa9148f2ab26dff5b6ece23cbf5ffe", size = 9105914, upload-time = "2026-12-11T02:45:52.103Z" },
+    { url = "https://files.pythonhosted.org/packages/ca/cc/13562fc04610ceae965b544bed3ff5e9164b3f42322a36cd9f312f30e78d/html_to_markdown-4.1.0-cp311-abi3-macosx_15_0_arm64.whl", hash = "sha256:de154965a3a2936e100c3c59c63f00f57b181174f8ee856b93c56403ce87e272", size = 8300796, upload-time = "2026-12-14T21:17:26.77Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/39/6c1f2c0569ab820265aab266a67e174cd9da37c48a9d25e7d22726b3b852/html_to_markdown-4.1.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:51024ebb1ccf697f180e1898c7b459c3fa4f49ea601d851039e191347cde58a9", size = 8546924, upload-time = "2026-12-14T21:17:28.549Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/b8/e5e6ec68a2aefecaaa8cb2e41b2b449419beffae2564e3ffdfdf9360568e/html_to_markdown-4.1.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:0a02e25210068147c27cfe4259a607a94e7ddbe8c7cdaca04b25acc7e6ef6958", size = 9050771, upload-time = "2026-12-14T21:17:30.361Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/d9/6acd9f8c1c96c254e31fa374903af4138fb4379fab15f5f773c265d606b1/html_to_markdown-4.1.0-cp311-abi3-win_amd64.whl", hash = "sha256:acb9ff5c0d3b5d158b98cae63959f93b2c35112f90a3a19fd66ea61bc3cf36a9", size = 9111548, upload-time = "2026-12-14T21:17:32.464Z" },
 ]
 
 [[package]]
@@ -1497,8 +1497,8 @@ name = "httpcore2"
 version = "2.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "sys_platform != 'emscripten'" },
-    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "h11" },
+    { name = "truststore" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e", size = 72736, upload-time = "2026-12-07T12:51:55.224Z" }
 wheels = [
@@ -2557,7 +2557,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -3704,13 +3704,13 @@ resolution-markers = [
     "python_full_version < '3.14' and sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "filelock", marker = "sys_platform == 'darwin'" },
-    { name = "fsspec", marker = "sys_platform == 'darwin'" },
-    { name = "jinja2", marker = "sys_platform == 'darwin'" },
-    { name = "networkx", marker = "sys_platform == 'darwin'" },
-    { name = "setuptools", marker = "sys_platform == 'darwin'" },
-    { name = "sympy", marker = "sys_platform == 'darwin'" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin'" },
+    { name = "filelock" },
+    { name = "fsspec" },
+    { name = "jinja2" },
+    { name = "networkx" },
+    { name = "setuptools" },
+    { name = "sympy" },
+    { name = "typing-extensions" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:fbefd73b521d3c75c5a1d7c77056b2c6339b81468d14d4e33c55f525418a5855", upload-time = "2026-10-28T13:17:07Z" },
@@ -3731,13 +3731,13 @@ resolution-markers = [
     "python_full_version < '3.14' and sys_platform != 'darwin' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "filelock", marker = "sys_platform != 'darwin'" },
-    { name = "fsspec", marker = "sys_platform != 'darwin'" },
-    { name = "jinja2", marker = "sys_platform != 'darwin'" },
-    { name = "networkx", marker = "sys_platform != 'darwin'" },
-    { name = "setuptools", marker = "sys_platform != 'darwin'" },
-    { name = "sympy", marker = "sys_platform != 'darwin'" },
-    { name = "typing-extensions", marker = "sys_platform != 'darwin'" },
+    { name = "filelock" },
+    { name = "fsspec" },
+    { name = "jinja2" },
+    { name = "networkx" },
+    { name = "setuptools" },
+    { name = "sympy" },
+    { name = "typing-extensions" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-linux_s390x.whl", hash = "sha256:88f5fe2c5d25a809a315a4a3f494e367539a307356f37752d89cd0b9d84f175a", upload-time = "2026-10-28T13:18:52Z" },
