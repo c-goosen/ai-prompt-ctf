@@ -24,7 +24,7 @@
     "deploy:cf": "pnpm build:cf && vinext-cloudflare deploy --config dist/server/wrangler.json --skip-build"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "lucide-react": "1.91.0",
