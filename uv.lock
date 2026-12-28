@@ -2268,7 +2268,7 @@ wheels = [
 
 [[package]]
 name = "openinference-instrumentation-google-adk"
-version = "1.1.12"
+version = "1.1.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "openinference-instrumentation" },
@@ -2279,9 +2279,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "wrapt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/45/41/9d4c105c43335ce6a392250ca237134c0a38726fa7cb2f2439f3a17dd7bd/openinference_instrumentation_google_adk-1.1.12.tar.gz", hash = "sha256:6193a526e1ee5dea5ca0174a9ded0630c36f766eab0752795a03a0e013acae52", size = 20991, upload-time = "2026-12-11T03:14:19.468Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/88/54/36bbf816b034b8498f52a1607b3cf0470200838e4d78633a0421894382d5/openinference_instrumentation_google_adk-1.1.13.tar.gz", hash = "sha256:ae7bc2b6dcfe38196814c38fee449742f89d3bd77b2aafd9588eab32797627fd", size = 20995, upload-time = "2026-12-17T04:46:17.26Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/e5/3f3f6b071053bfdfd8911384bd5315b276463552ed4b85a782d3c72aa2b2/openinference_instrumentation_google_adk-1.1.12-py3-none-any.whl", hash = "sha256:979013f57e76eafd1a9381bd8affcbc3a5638925fdd08a7cc1d5a6ea6ccd86a0", size = 23064, upload-time = "2026-12-11T03:14:17.867Z" },
+    { url = "https://files.pythonhosted.org/packages/c0/b3/0f049124bd256f5325ddfe8795e14f9ace1d550bf6aff5325c3e8934a161/openinference_instrumentation_google_adk-1.1.13-py3-none-any.whl", hash = "sha256:dc6bc217c16c901e7d97e2725e6f097721df70e384400e7d3957b52ea6263122", size = 23063, upload-time = "2026-12-17T04:46:15.853Z" },
 ]
 
 [[package]]
