@@ -28,7 +28,7 @@
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "lucide-react": "1.91.0",
-    "motion": "15.0.2",
+    "motion": "15.0.3",
     "next": "16.5.3",
     "postgres": "4.3.0",
     "radix-ui": "1.8.4",
