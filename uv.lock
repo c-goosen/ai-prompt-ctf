@@ -953,15 +953,15 @@ wheels = [
 
 [[package]]
 name = "flake8-bugbear"
-version = "26.12.17"
+version = "26.12.23"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "flake8" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7c/3c/670f55b1946a6821e7ce621fd25062aa2fc1a916b0284f016e330830c33a/flake8_bugbear-26.12.17.tar.gz", hash = "sha256:7e9778c86d807079625310dd0391650ed4a2bb8f3ef407d10ebd1791a2c6cb3b", size = 178839, upload-time = "2026-12-17T17:38:04.745Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e2/f2/663cb09663f931bc52529e8f0e6d4e40b3fced6da28b07a7d4ea39339f3f/flake8_bugbear-26.12.23.tar.gz", hash = "sha256:2d17b121c8bc6d05c2122e8bc47e44d169a0ec371d8e00072a374a02df2433ec", size = 198037, upload-time = "2026-12-23T17:51:49.798Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/be/e5/00c4f08cb930ba6a078eeb0464f62cbe4e3f4a630cd70f8352e38c85ab3a/flake8_bugbear-26.12.17-py3-none-any.whl", hash = "sha256:9eaac552e92fbdcf3946cfdb29322f057f7028e40c335f8077ecbd4c9c84ce9f", size = 75916, upload-time = "2026-12-17T17:38:03.793Z" },
+    { url = "https://files.pythonhosted.org/packages/47/e4/4e06ec221484f30961e9c56d9923506cc4110ba6097228012b9b9e0b01b6/flake8_bugbear-26.12.23-py3-none-any.whl", hash = "sha256:85b256e3438fc139a635ce69c07d123319d15ae7c42567bf0ed0f6d7db06a706", size = 82318, upload-time = "2026-12-23T17:51:48.639Z" },
 ]
 
 [[package]]
