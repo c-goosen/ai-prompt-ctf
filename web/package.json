@@ -27,7 +27,7 @@
     "@modelcontextprotocol/sdk": "1.32.3",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
-    "lucide-react": "1.91.0",
+    "lucide-react": "1.96.0",
     "motion": "15.0.2",
     "next": "16.5.3",
     "postgres": "4.3.0",
