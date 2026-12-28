@@ -577,15 +577,15 @@ wheels = [
 
 [[package]]
 name = "datasketch"
-version = "2.0.0"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/da/ae/bbcdeab67ebfe27747896618bca0f8113e79d534c5af2b06ce6693c981de/datasketch-2.0.0.tar.gz", hash = "sha256:e0570e170f7e64b8d6fb1cc2e4ce36a9f7036c5100167e50a0770addc50558c2", size = 98666, upload-time = "2026-07-05T06:36:30.681Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ab/7f/1da2d5c5de998cefbd95bf2a4e33a7893abbf526e809b49c19a221510d2a/datasketch-2.1.0.tar.gz", hash = "sha256:cbecaf4df1da001ea34e05b0021e00b5e258c88e0fe4cf7f5877b817743455ef", size = 105342, upload-time = "2026-12-21T05:24:34.931Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/df/9e79bf1fb2f660507dbd00d24730d107595a2f599f2524a96344149c95f1/datasketch-2.0.0-py3-none-any.whl", hash = "sha256:aea5ffafcce776e03d085740e78b874e778d779b07ee11ca636ca51b3fef09ed", size = 107247, upload-time = "2026-07-05T06:36:29.222Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/0b/aa3e1dffd74e9bb28a75bba8fe88b58e43be434fdf3db2f90108a0a026ac/datasketch-2.1.0-py3-none-any.whl", hash = "sha256:9dc18cbd4212b6ad76e04f5ea448e1de2432561871f4a3c33602e5f227aae369", size = 113928, upload-time = "2026-12-21T05:24:33.528Z" },
 ]
 
 [[package]]
